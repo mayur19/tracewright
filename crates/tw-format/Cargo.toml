@@ -1,0 +1,10 @@
+[package]
+name = "tw-format"
+description = "Reader and writer for the TWB board text format."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tw-core = { path = "../tw-core" }

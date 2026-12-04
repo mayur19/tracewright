@@ -1,0 +1,17 @@
+{
+  "machine": "4 cores, 16 GB RAM, Linux, no GPU",
+  "rule": "A budget is met only when measured on the full profile (20 layers, 10,000 connections) on the 4-core machine, with the result passing the scorer where routing is involved. Smaller runs are reported as NOT ELIGIBLE; runs on a machine without exactly 4 cores are INDICATIVE.",
+  "budgets": [
+    { "id": "B01", "name": "route the full board", "metric": "wall seconds, 4 threads, board must pass", "limit": 600, "unit": "s", "task": "TW-501" },
+    { "id": "B02", "name": "route a medium board (8 layers, 2,000 connections)", "metric": "wall seconds, 4 threads, board must pass", "limit": 30, "unit": "s", "task": "TW-501" },
+    { "id": "B03", "name": "route 4-layer suite boards", "metric": "median wall seconds over the first 20 four-layer suite boards, 4 threads", "limit": 2, "unit": "s", "task": "TW-501" },
+    { "id": "B04", "name": "route and score the whole 1,000-board suite", "metric": "wall hours, 4 cores", "limit": 3, "unit": "h", "task": "TW-1306" },
+    { "id": "B05", "name": "full design-rule check of the routed full board", "metric": "median wall milliseconds over 9 runs, 4 threads", "limit": 20, "unit": "ms", "task": null },
+    { "id": "B06", "name": "incremental check after moving one track", "metric": "p99 milliseconds over 10,000 random single-track edits on the full board", "limit": 1, "unit": "ms", "task": "TW-305" },
+    { "id": "B07", "name": "connectivity of the routed full board", "metric": "median wall milliseconds over 9 runs, 4 threads", "limit": 4, "unit": "ms", "task": null },
+    { "id": "B08", "name": "write then read the routed full board as TWB", "metric": "median wall milliseconds over 9 runs", "limit": 250, "unit": "ms", "task": "TW-201" },
+    { "id": "B09", "name": "length-match every group on the routed full board", "metric": "wall seconds, 4 threads, groups within tolerance and no new violations", "limit": 60, "unit": "s", "task": "TW-801" },
+    { "id": "B10", "name": "router peak memory on the full board", "metric": "peak resident set, GiB", "limit": 4, "unit": "GiB", "task": "TW-1305" },
+    { "id": "B11", "name": "viewer frame time on the full board, all layers shown", "metric": "p95 milliseconds while panning, measured by scripts/viewer-perf.mjs", "limit": 16.7, "unit": "ms", "task": "TW-1104", "measured_by": "scripts/viewer-perf.mjs" }
+  ]
+}

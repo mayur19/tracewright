@@ -1,0 +1,9 @@
+[package]
+name = "tw-core"
+description = "Board model, exact geometry, design-rule checker and scorer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]

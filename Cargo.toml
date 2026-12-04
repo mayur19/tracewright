@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tw-core",
+    "crates/tw-gen",
+    "crates/tw-route",
+    "crates/tw-format",
+    "crates/tw-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.75"
+
+[profile.release]
+opt-level = 3
+debug = 1

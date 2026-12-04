@@ -1,0 +1,10 @@
+[package]
+name = "tw-gen"
+description = "Seeded generator of boards that are known to be routable."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tw-core = { path = "../tw-core" }

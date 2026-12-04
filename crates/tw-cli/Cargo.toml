@@ -1,0 +1,17 @@
+[package]
+name = "tw-cli"
+description = "The tw command: generate, check, score, bench and serve."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "tw"
+path = "src/main.rs"
+
+[dependencies]
+tw-core = { path = "../tw-core" }
+tw-gen = { path = "../tw-gen" }
+tw-route = { path = "../tw-route" }
+tw-format = { path = "../tw-format" }
