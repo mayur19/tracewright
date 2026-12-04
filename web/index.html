@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracewright</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <strong>Tracewright</strong>
+  <label>Profile
+    <select id="profile">
+      <option>tiny</option><option selected>small</option><option>medium</option><option>large</option><option>full</option>
+    </select>
+  </label>
+  <label>Seed <input id="seed" type="number" value="1" min="0"></label>
+  <label>View
+    <select id="view">
+      <option value="problem">problem (unrouted)</option>
+      <option value="solved">reference solution</option>
+    </select>
+  </label>
+  <button id="load">Load</button>
+  <button id="route" title="Not built yet">Route</button>
+  <span id="status"></span>
+</header>
+<main>
+  <aside>
+    <h2>Layers</h2>
+    <div id="layers"></div>
+    <h2>Show</h2>
+    <label><input type="checkbox" id="show-ratsnest" checked> unrouted connections</label>
+    <label><input type="checkbox" id="show-keepouts" checked> keep-outs</label>
+    <label><input type="checkbox" id="show-violations" checked> rule violations</label>
+    <h2>Board</h2>
+    <dl id="facts"></dl>
+    <h2>Violations</h2>
+    <ol id="violations"></ol>
+  </aside>
+  <canvas id="board"></canvas>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
